@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condo Games • Private Servers</title>
+<meta name="description" content="Condo Games — private server dan main bareng teman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0b0d}
+#page{position:relative;background:#0a0b0d;color:#d9dbe0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden;padding-bottom:44px;min-height:100vh}
+#page::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(520px 280px at 18% -40px,rgba(122,112,160,.22),transparent 70%),
+  radial-gradient(460px 260px at 88% 30px,rgba(78,111,115,.18),transparent 72%)}
+img,video{-webkit-user-drag:none;user-select:none}
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:20px 18px 0}
+.sg{font-family:'Space Grotesk',sans-serif}
+
+#intro{position:relative;z-index:3;display:grid;place-items:center;text-align:center;padding:26px;height:100vh;background:radial-gradient(680px 400px at 50% 38%,rgba(122,112,160,.2),transparent 72%),#08090b;transition:opacity .6s,height .6s,padding .6s;overflow:hidden}
+#intro.gone{opacity:0;height:0;padding:0}
+.intro-logo{width:68px;height:68px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 26px rgba(0,0,0,.35);animation:popIn .75s cubic-bezier(.2,.9,.3,1.4) both;overflow:hidden}
+.intro-logo i{color:#e6e2ee;font-size:27px}
+.intro-logo img{width:100%;height:100%;object-fit:cover}
+#intro h1{font-weight:700;font-size:clamp(27px,5.6vw,36px);letter-spacing:-.02em;color:#d4d6dc;animation:fadeUp .7s ease .15s both}
+.grad-txt{color:#b6acce}
+#intro p{margin-top:10px;font-size:12.5px;color:#74797f;letter-spacing:.18em;text-transform:uppercase;font-weight:600;animation:fadeUp .7s ease .25s both}
+.intro-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:28px;width:min(470px,90vw);animation:fadeUp .7s ease .3s both;border:1px solid rgba(255,255,255,.08)}
+.intro-bar div{height:100%;width:0;border-radius:99px;background:rgba(255,255,255,.55);transition:width 1.55s cubic-bezier(.3,.8,.3,1)}
+.intro-pct{margin-top:12px;font-size:11.5px;color:#74797f;font-weight:600;letter-spacing:.1em}
+@keyframes popIn{0%{transform:scale(.4) rotate(-24deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.35}}
+
+#site{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}
+#site.in{opacity:1;transform:none}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.26);overflow:hidden}
+.logo i{color:#e6e2ee;font-size:19px}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brandName{font-weight:700;font-size:15.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dfe1e6}
+.brandSub{font-size:10px;color:#74797f;letter-spacing:.13em;text-transform:uppercase;font-weight:600;margin-top:2px}
+.badgeOnline{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:#a3cfaf;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:6px 12px;border-radius:99px;white-space:nowrap;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.badgeOnline i{font-size:5px;animation:pulse 1.6s infinite}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.18);cursor:pointer;font-family:inherit;font-weight:600;border-radius:99px;white-space:nowrap;text-decoration:none;font-size:12.5px;
+  background:rgba(255,255,255,.09);
+  backdrop-filter:blur(18px) saturate(1.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.3);
+  color:#e4e6ea;
+  transition:background .2s,border-color .2s,transform .12s}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 58%);pointer-events:none}
+.btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.btn:active{transform:scale(.96);background:rgba(255,255,255,.2)}
+.btn-primary{padding:9px 17px;background:rgba(150,140,190,.2);border-color:rgba(190,180,225,.34);color:#f0eef6;box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 6px 18px rgba(0,0,0,.3)}
+.btn-primary:hover{background:rgba(165,155,205,.3);border-color:rgba(205,196,235,.45)}
+.btn-ghost{padding:8px 14px;background:rgba(255,255,255,.06);color:#d5d8dd}
+.btn-discord{padding:8px 14px;background:rgba(120,135,190,.16);border-color:rgba(150,165,215,.3);color:#cfd8f2}
+.btn-discord:hover{background:rgba(130,145,200,.26);border-color:rgba(165,180,225,.42)}
+.btn-sm{font-size:11.5px;padding:7px 13px}
+.join-btn{font-size:12px}
+
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);height:clamp(240px,34vw,360px);background:#0e1013;margin-bottom:32px;box-shadow:0 20px 44px -24px rgba(0,0,0,.75)}
+.heroBg{position:absolute;inset:0;background:linear-gradient(135deg,#171522,#101820 55%,#0e1013);background-size:cover;background-position:center}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(.96)}
+.heroShade{position:absolute;inset:0;background:linear-gradient(rgba(6,7,9,.32),rgba(6,7,9,.3) 38%,rgba(6,7,9,.95))}
+.heroInner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.liveTag{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.11em;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#e0e2e6;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.liveTag i{font-size:5px;color:#96c2a3;animation:pulse 1.6s infinite}
+.hero h2{font-weight:700;font-size:clamp(18px,2.7vw,25px);letter-spacing:-.02em;color:#e6e8ec}
+.hero p{color:#a9aeb8;font-size:clamp(11.5px,1.4vw,13px);margin-top:6px;max-width:520px}
+.heroRow{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:11.5px;font-weight:600;color:#dcdee3;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.chip img{width:26px;height:26px;border-radius:99px;object-fit:cover;border:1px solid rgba(255,255,255,.28);background:#1b1d23}
+
+.secHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 2px}
+.secHead h3{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:10px;color:#dfe1e6}
+.secHead h3 span{width:3px;height:16px;border-radius:99px;background:rgba(255,255,255,.45)}
+.secHead small{font-size:11px;color:#74797f}
+
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .28s,border-color .28s,background .28s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.photo{position:relative;height:172px;overflow:hidden;background:linear-gradient(135deg,#1b1d23,#0d0f12)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:saturate(.85) contrast(.96)}
+.card:hover .photo img{transform:scale(1.05)}
+.photoShade{position:absolute;inset:0;background:linear-gradient(rgba(8,9,12,.12),rgba(13,15,19,.5) 55%,rgba(16,18,22,.95))}
+.tagL{position:absolute;top:11px;left:11px;z-index:2;font-size:9.5px;font-weight:700;letter-spacing:.07em;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#dfe1e6;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.tagR{position:absolute;top:11px;right:11px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;color:#a9d4b5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:5px 10px;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.tagR i{font-size:4.5px;animation:pulse 1.6s infinite}
+.tagR.off{color:#d4a8a8}
+.tagR.off i{animation:none}
+.cardBody{padding:15px;display:flex;flex-direction:column;gap:15px;flex:1;justify-content:space-between}
+.cardTitle{font-weight:700;font-size:16px;letter-spacing:-.02em;color:#e2e4e9}
+.meta{display:flex;flex-wrap:wrap;gap:15px;margin-top:6px;font-size:11px;color:#74797f;font-weight:500}
+.meta i{font-size:9.5px;color:#a79ec4;margin-right:6px}
+.meta b{color:#c6bfd8;font-weight:600}
+.cardFoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.avs{display:flex;align-items:center}
+.avs img,.avs .more{width:27px;height:27px;border-radius:99px;object-fit:cover;border:2px solid #111318;background:#1b1d23}
+.avs img+img,.avs .more{margin-left:-9px}
+.avs .more{display:grid;place-items:center;font-size:9px;font-weight:700;background:#22252c;color:#a9aeb8}
+
+footer{text-align:center;font-size:10.5px;color:#54595f;margin-top:40px;letter-spacing:.03em}
+footer i{color:#8a80a8;margin-right:4px}
+.toast{position:fixed;top:20px;right:18px;z-index:99;background:rgba(30,32,38,.85);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.2);color:#e4e6ea;font-size:11px;font-weight:600;padding:9px 14px;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(0,0,0,.4);opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+</head>
+<body>
+
+<h2 class="sr-only">Situs publik Condo Games private server</h2>
+
+<div id="page">
+  <div id="intro">
+    <div>
+      <div class="intro-logo" id="introLogo"><i class="fa-solid fa-gamepad"></i></div>
+      <h1>Welcome to <span class="grad-txt" id="introName">Condo Games</span></h1>
+      <p id="introSub">Private Servers</p>
+      <div class="intro-bar"><div id="introFill"></div></div>
+      <div class="intro-pct" id="introPct">0%</div>
+    </div>
+  </div>
+
+  <div id="site">
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo" id="logoBox"><i class="fa-solid fa-gamepad"></i></div>
+          <div style="min-width:0">
+            <div class="brandName sg" id="siteName">Condo Games</div>
+            <div class="brandSub" id="tagline">Private Servers</div>
+          </div>
+        </div>
+        <div class="badgeOnline"><i class="fa-solid fa-circle"></i> All Systems Online</div>
+      </header>
+
+      <section class="hero">
+        <div class="heroBg" id="heroBg"></div>
+        <video id="heroVideo" autoplay loop muted playsinline></video>
+        <div class="heroShade"></div>
+        <div class="heroInner">
+          <div><span class="liveTag"><i class="fa-solid fa-circle"></i> LIVE</span></div>
+          <div>
+            <h2 class="sg" id="heroTitle">Condo Games Private</h2>
+            <p id="heroSub">Choose your favorite private server and join now</p>
+            <div class="heroRow">
+              <div class="chip"><img id="profileImg" alt=""><span id="username">@condogames</span></div>
+              <a class="btn btn-ghost btn-sm" id="profileBtn" href="#" target="_blank" rel="noopener"><i class="fa-regular fa-user" style="font-size:10.5px"></i> Profil</a>
+              <a class="btn btn-discord btn-sm" id="discordBtn" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-discord" style="font-size:11.5px"></i> Discord</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="secHead">
+        <h3 class="sg"><span></span>Private Server</h3>
+        <small id="srvCount">0 server tersedia</small>
+      </div>
+      <div class="grid" id="grid"></div>
+
+      <footer><i class="fa-solid fa-cube"></i> <span id="footName">Condo Games</span> © 2026 — Private Servers</footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  const KEY = 'condogames_web_v4';
+  const DEFAULT = {
+    siteName:'Condo Games', tagline:'Private Servers', logoUrl:'',
+    heroTitle:'Condo Games Private', heroSub:'Choose your favorite private server and join now',
+    heroVideo:'https://videoturl.com/videos/1797743907760-3d39935a-3f89-4f30-880e-9d781d7edadc.mp4',
+    heroPoster:'',
+    profileImg:'https://cdn.phototourl.com/member/2026-10-31-4ff557e8-c445-4ec2-b5ae-1c4927e0b1de.png',
+    username:'@condogames', profileLink:'https://discord.gg/mW5ZazjpxA', discord:'https://discord.gg/mW5ZazjpxA',
+    servers:[
+      {id:1,label:'SERVER 01',name:'Condo Server 01',photo:'https://cdn.phototourl.com/member/2026-10-11-50140f55-0430-4102-b921-d3805e97a5ad.jpg',players:11,max:20,ping:32,online:true,link:'',
+       avatars:['https://cdn.phototourl.com/member/2026-10-31-0bdc3993-fed4-4b7d-90df-e548dce957ff.png','https://cdn.phototourl.com/member/2026-10-31-2f5f9a88-032e-437e-89c4-98068b405d73.png','https://cdn.phototourl.com/member/2026-10-31-c119faa1-2631-4aae-929e-810a882e94fc.png']},
+      {id:2,label:'SERVER 02',name:'Condo Server 02',photo:'https://cdn.phototourl.com/member/2026-10-11-39c4e380-38e4-4726-8953-3aa4ed26a0b0.jpg',players:14,max:20,ping:31,online:true,link:'',
+       avatars:['https://cdn.phototourl.com/member/2026-10-31-30db2277-4c8e-4ea9-90d4-b4fd42d01019.png','https://cdn.phototourl.com/member/2026-10-31-eadf8d9f-bab6-407a-8f3d-d8e78007c06d.png','https://cdn.phototourl.com/member/2026-10-31-0bdc3993-fed4-4b7d-90df-e548dce957ff.png']}
+    ]
+  };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function read(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return structuredClone(DEFAULT);
+      const p = JSON.parse(raw);
+      return Object.assign(structuredClone(DEFAULT), p, {servers: Array.isArray(p.servers) && p.servers.length ? p.servers : structuredClone(DEFAULT.servers)});
+    }catch(e){ return structuredClone(DEFAULT); }
+  }
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1900);
+  }
+  function img(el, url, hideIfEmpty){
+    if(url){ el.src = url; el.style.display=''; } else { el.removeAttribute('src'); el.style.display = hideIfEmpty?'none':''; }
+  }
+
+  function render(state){
+    $('#siteName').textContent = state.siteName;
+    $('#introName').textContent = state.siteName;
+    $('#tagline').textContent = state.tagline;
+    $('#introSub').textContent = state.tagline;
+    $('#footName').textContent = state.siteName;
+    $('#heroTitle').textContent = state.heroTitle;
+    $('#heroSub').textContent = state.heroSub;
+    $('#username').textContent = state.username;
+    document.title = state.siteName + ' • ' + state.tagline;
+
+    $('#logoBox').innerHTML = state.logoUrl ? '<img alt="" src="'+esc(state.logoUrl)+'">' : '<i class="fa-solid fa-gamepad"></i>';
+    $('#introLogo').innerHTML = state.logoUrl ? '<img alt="" src="'+esc(state.logoUrl)+'">' : '<i class="fa-solid fa-gamepad"></i>';
+    img($('#profileImg'), state.profileImg, true);
+    $('#profileBtn').href = state.profileLink || '#';
+    $('#discordBtn').href = state.discord || '#';
+    $('#discordBtn').style.display = state.discord ? '' : 'none';
+
+    const bg = $('#heroBg'), v = $('#heroVideo');
+    bg.style.backgroundImage = state.heroPoster ? 'url("'+state.heroPoster.replace(/"/g,'%22')+'")' : '';
+    if(state.heroVideo && v.getAttribute('src') !== state.heroVideo){ v.style.display=''; v.src = state.heroVideo; v.play().catch(()=>{}); }
+    else if(!state.heroVideo){ v.removeAttribute('src'); v.style.display='none'; }
+
+    $('#srvCount').textContent = state.servers.length + ' server tersedia';
+
+    $('#grid').innerHTML = state.servers.map(s => {
+      const avs = (s.avatars||[]).slice(0,3).map(a => '<img alt="" src="'+esc(a)+'" onerror="this.style.display=\'none\'">').join('');
+      const extra = Math.max(0, (s.max||20) - (s.players||0) - 1);
+      return '<article class="card" data-join="'+s.id+'">'+
+        '<div class="photo">'+
+          (s.photo ? '<img alt="'+esc(s.name)+'" src="'+esc(s.photo)+'" onerror="this.style.display=\'none\'">' : '')+
+          '<div class="photoShade"></div>'+
+          '<span class="tagL">'+esc(s.label)+'</span>'+
+          '<span class="tagR'+(s.online?'':' off')+'"><i class="fa-solid fa-circle"></i> '+(s.online?'ONLINE':'OFFLINE')+'</span>'+
+        '</div>'+
+        '<div class="cardBody">'+
+          '<div><div class="cardTitle sg">'+esc(s.name)+'</div>'+
+            '<div class="meta">'+
+              '<span><i class="fa-solid fa-users"></i><b>'+esc(s.players)+'</b>/'+esc(s.max)+' Player</span>'+
+              '<span><i class="fa-solid fa-signal"></i><b>'+esc(s.ping)+'</b>ms</span>'+
+            '</div>'+
+          '</div>'+
+          '<div class="cardFoot">'+
+            '<div class="avs">'+avs+(extra>0?'<span class="more">'+extra+'+</span>':'')+'</div>'+
+            '<button class="btn btn-primary join-btn">Join Server <i class="fa-solid fa-arrow-right" style="font-size:10.5px"></i></button>'+
+          '</div>'+
+        '</div>'+
+      '</article>';
+    }).join('');
+
+    document.querySelectorAll('[data-join]').forEach(c => c.addEventListener('click', () => {
+      const s = state.servers.find(x => x.id === +c.dataset.join);
+      if(!s) return;
+      if(!s.link){ toast('Link game belum diisi'); return; }
+      window.open(s.link, '_blank', 'noopener');
+    }));
+  }
+
+  let last = '';
+  function sync(force){
+    const raw = localStorage.getItem(KEY) || '';
+    if(raw === last && !force) return;
+    last = raw; render(read());
+  }
+  window.addEventListener('storage', e => { if(e.key === KEY) sync(); });
+  setInterval(sync, 1200);
+  sync(true);
+
+  let pct = 0;
+  const tick = setInterval(()=>{ pct = Math.min(100, pct + Math.random()*16); $('#introFill').style.width = pct+'%'; $('#introPct').textContent = Math.round(pct)+'%'; if(pct>=100) clearInterval(tick); }, 120);
+  setTimeout(()=>{ $('#introFill').style.width='100%'; $('#introPct').textContent='100%'; }, 400);
+  setTimeout(()=>{ $('#intro').classList.add('gone'); $('#site').classList.add('in'); setTimeout(()=>{ $('#intro').style.display='none'; }, 700); }, 1700);
+  $('#heroVideo').addEventListener('error', e => { e.target.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>
